@@ -1,0 +1,21 @@
+{
+  "name": "bluewire-pilot",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "validate": "node tools/validate.mjs",
+    "build": "node tools/validate.mjs && vite build",
+    "dev": "vite",
+    "preview": "vite preview --port 4230",
+    "audit": "node tools/audit.mjs",
+    "deploy": "npm run build && gh-pages -d dist"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^5.1.0",
+    "@fontsource-variable/inter": "^5.1.0",
+    "@fontsource-variable/jetbrains-mono": "^5.1.0",
+    "gh-pages": "^6.3.0",
+    "vite": "^6.0.0"
+  }
+}

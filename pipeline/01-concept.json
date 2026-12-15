@@ -1,0 +1,31 @@
+{
+  "schema": "bluewire-concept/1",
+  "id": "vnet-subnetting",
+  "module": "Module 1 · Networking Foundations",
+  "title": "Virtual networks (VNets) and subnetting",
+  "singleIdea": "A virtual network (VNet) is your own private network inside Azure, and subnets are the smaller slices inside it that hold your machines.",
+  "mentalModel": {
+    "statement": "A fenced plot of land, divided into smaller numbered plots, with each machine standing inside one plot.",
+    "mapping": [
+      { "everyday": "the fenced plot of land", "azure": "the VNet (contoso-vnet)" },
+      { "everyday": "numbered plots inside the fence", "azure": "subnets (web-subnet, db-subnet)" },
+      { "everyday": "buildings standing in a plot", "azure": "machines such as web-vm and orders-db" },
+      { "everyday": "strangers outside the fence", "azure": "the internet, which cannot route in" }
+    ]
+  },
+  "buildsOn": [
+    { "label": "IP addresses & subnet masks", "note": "numbers that let computers find and group each other" }
+  ],
+  "unlocks": [
+    { "label": "Routing between subnets", "note": "how traffic crosses from one subnet to another" },
+    { "label": "Network security groups", "note": "allow/deny rules applied to a subnet or a machine" }
+  ],
+  "misconception": "A VNet is not a physical network or a VPN. It is a logical boundary you create in seconds, and the VNet itself costs nothing.",
+  "checkFocus": "Given a /16 VNet range, tell which /24 range can be a subnet inside it.",
+  "glossary": [
+    { "term": "virtual network (VNet)", "meaning": "a private network in Azure with an address range you choose" },
+    { "term": "subnet", "meaning": "a smaller slice of a VNet's address range that groups related machines" },
+    { "term": "address range", "meaning": "a block of IP addresses written as a prefix, such as 10.0.0.0/16" },
+    { "term": "virtual machine (VM)", "meaning": "a computer that runs inside Azure instead of on your desk" }
+  ]
+}

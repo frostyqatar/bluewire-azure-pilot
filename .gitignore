@@ -1,0 +1,5 @@
+node_modules/
+dist/
+shots/
+preview.log
+pipeline/audit-report.json

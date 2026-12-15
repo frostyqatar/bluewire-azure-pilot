@@ -1,0 +1,78 @@
+{
+  "schema": "bluewire-visual/3",
+  "lesson": "vnet-subnetting",
+  "canvas": { "w": 1040, "h": 560 },
+  "entities": [
+    {
+      "id": "vnet", "kind": "container", "icon": "network", "tone": "blue",
+      "label": "contoso-vnet", "badge": "10.0.0.0/16",
+      "box": [300, 20, 716, 520], "hidden": true
+    },
+    {
+      "id": "web", "kind": "container", "icon": "subnet", "tone": "teal",
+      "label": "web-subnet", "badge": "10.0.1.0/24",
+      "box": [332, 84, 652, 190], "parent": "vnet", "hidden": true
+    },
+    {
+      "id": "db", "kind": "container", "icon": "subnet", "tone": "violet",
+      "label": "db-subnet", "badge": "10.0.2.0/24",
+      "box": [332, 296, 652, 190], "parent": "vnet", "hidden": true
+    },
+    {
+      "id": "webvm", "kind": "card", "icon": "server", "tone": "teal",
+      "label": "web-vm", "badge": "10.0.1.4",
+      "box": [362, 138, 300, 92], "parent": "web", "hidden": true
+    },
+    {
+      "id": "orders", "kind": "card", "icon": "database", "tone": "violet",
+      "label": "orders-db", "badge": "10.0.2.5",
+      "box": [362, 348, 300, 92], "parent": "db", "hidden": true
+    },
+    {
+      "id": "internet", "kind": "actor", "icon": "globe", "tone": "slate",
+      "label": "Internet", "badge": "public",
+      "box": [24, 230, 152, 92], "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "ops": [
+        { "op": "show", "target": "vnet" },
+        { "op": "note", "id": "n-private", "text": "Private space: the internet cannot route here", "tone": "blue", "icon": "lock", "box": [344, 492, 480, 38] }
+      ]
+    },
+    {
+      "id": "s2",
+      "ops": [
+        { "op": "show", "target": "web" },
+        { "op": "show", "target": "db" },
+        { "op": "state", "target": "web", "value": "active" },
+        { "op": "state", "target": "db", "value": "active" }
+      ]
+    },
+    {
+      "id": "s3",
+      "ops": [
+        { "op": "show", "target": "webvm" },
+        { "op": "show", "target": "orders" }
+      ]
+    },
+    {
+      "id": "s4",
+      "ops": [
+        { "op": "flow", "id": "f-sql", "from": "webvm", "to": "orders", "via": [[806, 184], [806, 394]], "label": "SQL 1433", "labelAt": [866, 289], "result": "ok" },
+        { "op": "state", "target": "webvm", "value": "good" },
+        { "op": "state", "target": "orders", "value": "good" }
+      ]
+    },
+    {
+      "id": "s5",
+      "ops": [
+        { "op": "focus", "targets": ["internet", "vnet"] },
+        { "op": "show", "target": "internet" },
+        { "op": "flow", "id": "f-inet", "from": "internet", "to": "vnet", "via": [[236, 244]], "label": "blocked", "labelAt": [240, 214], "result": "blocked" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "generatedAt": "2026-12-15T14:01:09.209Z",
+  "total": 32,
+  "passed": 32,
+  "failed": 0,
+  "ok": true,
+  "checks": [
+    {
+      "group": "1 · Concept brief",
+      "name": "schema is bluewire-concept/1",
+      "pass": true,
+      "detail": "bluewire-concept/1"
+    },
+    {
+      "group": "1 · Concept brief",
+      "name": "has a title and module",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "1 · Concept brief",
+      "name": "singleIdea is one short sentence (≤ 30 words)",
+      "pass": true,
+      "detail": "23 words"
+    },
+    {
+      "group": "1 · Concept brief",
+      "name": "mentalModel has a statement and a mapping of ≥ 2 pairs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "1 · Concept brief",
+      "name": "buildsOn lists at least one prerequisite",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "1 · Concept brief",
+      "name": "unlocks lists at least one follow-up concept (connections)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "1 · Concept brief",
+      "name": "misconception is stated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "1 · Concept brief",
+      "name": "glossary defines at least 2 terms",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "2 · Visual script",
+      "name": "schema is bluewire-visual/3",
+      "pass": true,
+      "detail": "bluewire-visual/3"
+    },
+    {
+      "group": "2 · Visual script",
+      "name": "canvas is a valid size",
+      "pass": true,
+      "detail": "1040×560"
+    },
+    {
+      "group": "2 · Visual script",
+      "name": "entity ids are unique",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "2 · Visual script",
+      "name": "every entity has kind, tone, label and box inside the canvas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "2 · Visual script",
+      "name": "every container is named with a label + a badge where useful",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "2 · Visual script",
+      "name": "entity icons resolve (icon is a non-empty string)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "2 · Visual script",
+      "name": "every child entity sits inside its parent container",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "2 · Visual script",
+      "name": "root containers do not overlap",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "2 · Visual script",
+      "name": "has at least 3 steps",
+      "pass": true,
+      "detail": "5 steps"
+    },
+    {
+      "group": "2 · Visual script",
+      "name": "every step has only valid, resolvable ops",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "2 · Visual script",
+      "name": "every step changes the visible state (no spotlight-only beats)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "2 · Visual script",
+      "name": "the scene grows over the lesson (hidden entities get shown)",
+      "pass": true,
+      "detail": "1 visible after step 1 → 6 at the end"
+    },
+    {
+      "group": "2 · Visual script",
+      "name": "at least one flow is animated with an explicit result",
+      "pass": true,
+      "detail": "2 flows"
+    },
+    {
+      "group": "3 · Learner copy",
+      "name": "schema is bluewire-copy/1",
+      "pass": true,
+      "detail": "bluewire-copy/1"
+    },
+    {
+      "group": "3 · Learner copy",
+      "name": "oneSentence is short (≤ 26 words)",
+      "pass": true,
+      "detail": "23 words"
+    },
+    {
+      "group": "3 · Learner copy",
+      "name": "has one copy step per visual step, same ids, same order",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "3 · Learner copy",
+      "name": "each step has a short title (≤ 7 words) and 12–46 words of text",
+      "pass": true,
+      "detail": "s1:26w s2:23w s3:22w s4:24w s5:32w"
+    },
+    {
+      "group": "3 · Learner copy",
+      "name": "remembers 2–4 short takeaways",
+      "pass": true,
+      "detail": "3 bullets"
+    },
+    {
+      "group": "3 · Learner copy",
+      "name": "quick check has a question, 4 options, a valid answer and an explanation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "3 · Learner copy",
+      "name": "\"Go deeper\" holds analogy, why, mistake and numbers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "4 · Seams between artifacts",
+      "name": "copy names every entity a step shows or moves traffic through",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "4 · Seams between artifacts",
+      "name": "every IP / CIDR mentioned in a caption is visible on the scene",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "4 · Seams between artifacts",
+      "name": "oneSentence introduces no unrelated jargon",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "4 · Seams between artifacts",
+      "name": "on-screen text stays readable (labels ≤ 30 chars, badges ≤ 18, flow labels ≤ 18)",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "ops": 2,
+      "flows": 0,
+      "visible": [
+        "vnet"
+      ],
+      "notes": [
+        "n-private"
+      ]
+    },
+    {
+      "id": "s2",
+      "ops": 4,
+      "flows": 0,
+      "visible": [
+        "vnet",
+        "web",
+        "db"
+      ],
+      "notes": [
+        "n-private"
+      ]
+    },
+    {
+      "id": "s3",
+      "ops": 2,
+      "flows": 0,
+      "visible": [
+        "vnet",
+        "web",
+        "db",
+        "webvm",
+        "orders"
+      ],
+      "notes": [
+        "n-private"
+      ]
+    },
+    {
+      "id": "s4",
+      "ops": 3,
+      "flows": 1,
+      "visible": [
+        "vnet",
+        "web",
+        "db",
+        "webvm",
+        "orders"
+      ],
+      "notes": [
+        "n-private"
+      ]
+    },
+    {
+      "id": "s5",
+      "ops": 3,
+      "flows": 1,
+      "visible": [
+        "vnet",
+        "web",
+        "db",
+        "webvm",
+        "orders",
+        "internet"
+      ],
+      "notes": [
+        "n-private"
+      ]
+    }
+  ]
+}

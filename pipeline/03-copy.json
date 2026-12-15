@@ -1,0 +1,50 @@
+{
+  "schema": "bluewire-copy/1",
+  "lesson": "vnet-subnetting",
+  "title": "Virtual networks (VNets) and subnetting",
+  "oneSentence": "A virtual network (VNet) is your own private network inside Azure, and subnets are the smaller slices inside it that hold your machines.",
+  "steps": [
+    {
+      "id": "s1",
+      "title": "You draw the fence",
+      "text": "You create a VNet called `contoso-vnet` and choose its private address range, `10.0.0.0/16`. That range is the land you own: the internet cannot route into it."
+    },
+    {
+      "id": "s2",
+      "title": "You cut it into plots",
+      "text": "Inside the VNet you carve two subnets: `web-subnet` with `10.0.1.0/24` and `db-subnet` with `10.0.2.0/24`. Each one takes a slice of the VNet's addresses."
+    },
+    {
+      "id": "s3",
+      "title": "Your machines move in",
+      "text": "You place `web-vm` in `web-subnet` and `orders-db` in `db-subnet`. Each machine receives an address from its own subnet's range: `10.0.1.4` and `10.0.2.5`."
+    },
+    {
+      "id": "s4",
+      "title": "Inside, they can talk",
+      "text": "`web-vm` reaches `orders-db` directly over the private network. The two subnets are different slices of the same VNet, so this traffic never leaves it."
+    },
+    {
+      "id": "s5",
+      "title": "Outside, the fence holds",
+      "text": "Someone on the internet tries to reach `contoso-vnet` and is stopped at its edge. Nothing gets in until you deliberately add a way in, like a public IP or a VPN gateway."
+    }
+  ],
+  "remember": [
+    "A VNet is a private network in Azure with an address range you choose, such as `10.0.0.0/16`.",
+    "Subnets are slices of that range; each subnet groups machines that belong together.",
+    "Machines in the same VNet can talk across subnets. The internet cannot reach in by default."
+  ],
+  "quickCheck": {
+    "question": "Your VNet uses the range `10.0.0.0/16`. Which range can be a subnet inside it?",
+    "options": ["`10.0.0.0/16`", "`10.0.5.0/24`", "`192.168.5.0/24`", "`172.16.5.0/24`"],
+    "answer": 1,
+    "why": "`10.0.5.0/24` sits inside `10.0.0.0/16`. Option A is the whole VNet's range, and the other two belong to different private ranges."
+  },
+  "deeper": {
+    "analogy": "Imagine renting a fenced plot of land. That fence is your VNet. Inside it you mark out smaller numbered plots (subnets), and each building stands in one plot. Strangers on the street cannot walk in unless you build a gate.",
+    "why": "Every Azure network starts with a VNet. It gives your machines private addresses that stay off the internet, and its subnets become natural places to put rules later, like a security guard at one plot's gate.",
+    "mistake": "Beginners think a VNet is a physical network or a VPN. It is neither: it is a logical boundary you create in seconds, and Azure does not charge for the VNet itself.",
+    "numbers": "A `/16` fixes the first 16 bits of the address, leaving 65,536 addresses in the VNet. A `/24` fixes 24 bits, leaving 256 addresses per subnet: 254 usable by machines, plus a network address and a broadcast address. `10.0.1.0/24` and `10.0.2.0/24` do not overlap, so both fit inside `10.0.0.0/16`."
+  }
+}
